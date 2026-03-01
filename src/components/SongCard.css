@@ -1,0 +1,248 @@
+.song-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 4px solid var(--mood-color, #FF69B4);
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    cursor: default;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.song-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(4px);
+    border-color: rgba(255, 255, 255, 0.15);
+    border-left-color: var(--mood-color, #FF69B4);
+}
+
+.song-card.playing {
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 24px rgba(255, 105, 180, 0.2);
+    border-left-color: var(--mood-color, #FF69B4);
+}
+
+
+/* ── Album Image ─────────────────────────────────── */
+
+.song-img-wrap {
+    position: relative;
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.song-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+}
+
+.img-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+    border-radius: 12px;
+}
+
+.song-img-wrap:hover .img-overlay {
+    opacity: 1;
+}
+
+.song-card.playing .img-overlay {
+    opacity: 1;
+}
+
+
+/* ── Song Info ───────────────────────────────────── */
+
+.song-info {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+
+.song-name {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0 0 4px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.song-artist {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.55);
+    margin: 0 0 2px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.song-album {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.28);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* ── Right Meta ──────────────────────────────────── */
+
+.song-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    min-width: 110px;
+}
+
+.song-duration {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.3);
+    font-weight: 600;
+    font-family: monospace;
+}
+
+.song-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.play-in-app {
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: rgba(255, 105, 180, 0.15);
+    color: #FF69B4;
+    border: 1px solid rgba(255, 105, 180, 0.35);
+    border-radius: 99px;
+    padding: 5px 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    font-family: 'Nunito', sans-serif;
+}
+
+.play-in-app:hover {
+    background: rgba(255, 105, 180, 0.3);
+}
+
+.play-in-app.active {
+    background: rgba(255, 105, 180, 0.35);
+    color: #fff;
+    box-shadow: 0 0 14px rgba(255, 105, 180, 0.4);
+}
+
+.spotify-link {
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: rgba(29, 185, 84, 0.12);
+    color: #1DB954;
+    border: 1px solid rgba(29, 185, 84, 0.3);
+    border-radius: 99px;
+    padding: 5px 14px;
+    text-decoration: none;
+    transition: all 0.2s;
+    white-space: nowrap;
+    font-family: 'Nunito', sans-serif;
+}
+
+.spotify-link:hover {
+    background: rgba(29, 185, 84, 0.28);
+}
+
+
+/* ── Equalizer ───────────────────────────────────── */
+
+.equalizer {
+    position: absolute;
+    right: 18px;
+    bottom: 8px;
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+}
+
+.eq-bar {
+    display: block;
+    width: 3px;
+    background: var(--mood-color, #FF69B4);
+    border-radius: 3px;
+    animation: eqBounce 0.5s ease infinite alternate;
+}
+
+.eq-bar:nth-child(1) {
+    height: 8px;
+}
+
+.eq-bar:nth-child(2) {
+    height: 14px;
+}
+
+.eq-bar:nth-child(3) {
+    height: 10px;
+}
+
+.eq-bar:nth-child(4) {
+    height: 6px;
+}
+
+@keyframes eqBounce {
+    from {
+        transform: scaleY(0.25);
+    }
+    to {
+        transform: scaleY(1);
+    }
+}
+
+
+/* ── Responsive ──────────────────────────────────── */
+
+@media (max-width: 600px) {
+    .song-card {
+        gap: 10px;
+        padding: 10px 12px;
+    }
+    .song-img-wrap {
+        width: 48px;
+        height: 48px;
+    }
+    .song-duration {
+        display: none;
+    }
+    .song-meta {
+        min-width: auto;
+    }
+    .song-actions {
+        flex-direction: column;
+        gap: 4px;
+    }
+}

@@ -1,0 +1,411 @@
+/* ── Dashboard Page ──────────────────────────────── */
+
+.dashboard-page {
+    min-height: 100vh;
+    padding-top: 90px;
+    padding-bottom: 60px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+
+/* ── Header ──────────────────────────────────────── */
+
+.dash-header {
+    margin-bottom: 36px;
+}
+
+.dash-greeting {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.dash-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    object-fit: cover;
+}
+
+.dash-name {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 4px 0;
+}
+
+.dash-sub {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.45);
+    margin: 0;
+}
+
+
+/* ── Section Titles ──────────────────────────────── */
+
+.section-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 16px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.title-emoji {
+    font-size: 1.4rem;
+}
+
+
+/* ── Language Tabs ───────────────────────────────── */
+
+.language-section {
+    margin-bottom: 36px;
+}
+
+.language-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.lang-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.55);
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s;
+}
+
+.lang-tab:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.lang-tab.active {
+    background: linear-gradient(135deg, rgba(255, 105, 180, 0.25), rgba(255, 215, 0, 0.1));
+    border-color: #FF69B4;
+    color: #fff;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.25);
+}
+
+.lang-flag {
+    font-size: 1.15rem;
+}
+
+.lang-label {
+    font-size: 0.95rem;
+}
+
+
+/* ── Mood Grid ───────────────────────────────────── */
+
+.mood-section {
+    margin-bottom: 40px;
+}
+
+.mood-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.mood-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 12px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Nunito', sans-serif;
+    position: relative;
+    overflow: hidden;
+}
+
+.mood-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--mood-bg);
+    opacity: 0;
+    transition: opacity 0.3s;
+    border-radius: 16px;
+}
+
+.mood-card:hover::before {
+    opacity: 0.18;
+}
+
+.mood-card.selected::before {
+    opacity: 0.28;
+}
+
+.mood-card:hover {
+    transform: translateY(-5px) scale(1.04);
+    border-color: var(--mood-color);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+}
+
+.mood-card.selected {
+    border-color: var(--mood-color);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1), 0 8px 28px rgba(0, 0, 0, 0.4);
+    transform: translateY(-3px) scale(1.02);
+}
+
+.mood-emoji {
+    font-size: 2rem;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.3s;
+}
+
+.mood-card:hover .mood-emoji {
+    transform: scale(1.2);
+}
+
+.mood-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.85);
+    position: relative;
+    z-index: 1;
+}
+
+.mood-card.selected .mood-label {
+    color: #fff;
+}
+
+
+/* ── Songs Section ───────────────────────────────── */
+
+.songs-section {
+    margin-top: 10px;
+}
+
+.songs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.songs-title-wrap .section-title {
+    margin-bottom: 4px;
+}
+
+.songs-sub {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.4);
+    margin: 0;
+}
+
+.lang-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 3px 12px;
+    border-radius: 99px;
+    margin-left: 6px;
+    vertical-align: middle;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.now-playing-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    border-radius: 99px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ── Embed Player ────────────────────────────────── */
+
+.embed-player {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.embed-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-family: 'Nunito', sans-serif;
+}
+
+.close-embed {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-embed:hover {
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+}
+
+
+/* ── Songs List ──────────────────────────────────── */
+
+.songs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+/* ── Loading / Empty ─────────────────────────────── */
+
+.songs-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 0;
+    gap: 16px;
+    color: rgba(255, 255, 255, 0.5);
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+}
+
+.songs-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 0;
+    gap: 12px;
+    text-align: center;
+}
+
+.empty-emoji {
+    font-size: 4rem;
+    margin-bottom: 8px;
+}
+
+.songs-empty h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.5rem;
+    color: #fff;
+    margin: 0;
+}
+
+.songs-empty p {
+    color: rgba(255, 255, 255, 0.4);
+    margin: 0;
+}
+
+
+/* ── Spinner ─────────────────────────────────────── */
+
+.spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    border-top: 3px solid #FF69B4;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ── Responsive ──────────────────────────────────── */
+
+@media (max-width: 700px) {
+    .mood-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+    .mood-card {
+        padding: 14px 8px;
+    }
+    .mood-emoji {
+        font-size: 1.6rem;
+    }
+    .mood-label {
+        font-size: 0.72rem;
+    }
+}
+
+@media (max-width: 500px) {
+    .mood-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .songs-header {
+        flex-direction: column;
+    }
+    .now-playing-badge {
+        align-self: flex-start;
+    }
+}
+
+.dash-avatar-fallback {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FF69B4, #9B59B6);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+}
